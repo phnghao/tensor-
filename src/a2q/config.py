@@ -30,8 +30,8 @@ class PathsConfig(StrictBaseModel):
     @field_validator("*")
     @classmethod
     def must_be_relative_path(cls, v: Path) -> Path:
-        if v.is_absolute() or str(v).startswith("~"):
-            raise ValueError(f"Path must be relative: {v}")
+        if v.is_absolute() or bool(v.root) or str(v).startswith("~"):
+            raise ValueError("Paths must be relative")
         return v
 
 
@@ -65,6 +65,22 @@ class EvaluationConfig(StrictBaseModel):
     confidence_level: float = Field(gt=0.5, lt=1.0)
 
 
+class ArtifactsConfig(StrictBaseModel):
+    model_id: str
+    model_revision: str
+    dataset_id: str
+    dataset_config: str
+    dataset_revision: str
+    train_split: str
+    validation_split: str
+
+
+class TrainingConfig(StrictBaseModel):
+    epochs: int = Field(ge=1)
+    learning_rate: PositiveFloat
+    weight_decay: float = Field(ge=0)
+
+
 class AppConfig(StrictBaseModel):
     project: ProjectConfig
     settings: SettingsConfig
@@ -73,6 +89,9 @@ class AppConfig(StrictBaseModel):
     outliers: OutliersConfig
     quantization: QuantizationConfig
     evaluation: EvaluationConfig
+    artifacts: ArtifactsConfig
+    training: TrainingConfig
+
 
 class ConfigLoader:
     def __init__(self, config_path: str | Path = "config.yaml") -> None:
@@ -92,3 +111,4 @@ class ConfigLoader:
             raise TypeError(f"Config file must contain a YAML mapping: {self.config_path}")
 
         return AppConfig.model_validate(raw_data)
+

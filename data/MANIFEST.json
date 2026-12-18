@@ -1,0 +1,58 @@
+{
+  "model": {
+    "model_id": "google/bert_uncased_L-2_H-128_A-2",
+    "revision": "30b0a37ccaaa32f332884b96992754e246e48c5f"
+  },
+  "dataset": {
+    "dataset_id": "nyu-mll/glue",
+    "configuration": "sst2",
+    "revision": "bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c",
+    "validation_samples": 872
+  },
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "transformers": "5.27.1",
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0"
+  },
+  "training": {
+    "seed": 42,
+    "epochs": 3,
+    "learning_rate": 5e-05,
+    "weight_decay": 0.01,
+    "batch_size": 32,
+    "max_length": 128
+  },
+  "files": {
+    "checkpoints/bert_tiny_sst2_clean/config.json": {
+      "sha256": "b03cbd33e7c808a83fe58c6f0b2f0a935c35fcc5e99da0fcea1de7677cb6859e",
+      "size_bytes": 893
+    },
+    "checkpoints/bert_tiny_sst2_clean/model.safetensors": {
+      "sha256": "8b97a7fd4dcec3da9ee473f62925d72f23ec548d79a6317af1bd003fd992a3d4",
+      "size_bytes": 17549312
+    },
+    "checkpoints/bert_tiny_sst2_clean/tokenizer.json": {
+      "sha256": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0",
+      "size_bytes": 711661
+    },
+    "checkpoints/bert_tiny_sst2_clean/tokenizer_config.json": {
+      "sha256": "81d76ff64c6837a77a26739668e51d61831f35d35e8a7043673b2c614a43c982",
+      "size_bytes": 394
+    },
+    "checkpoints/bert_tiny_sst2_clean/training_metadata.json": {
+      "sha256": "731916a77c727fdc49eaa680aa3135debbb64517e06202c3eb7872f3cc5f1eef",
+      "size_bytes": 365
+    },
+    "README_data.md": {
+      "sha256": "2bfa71a4ae483c2df755c01a334dbfb81ef6b2b1ce4d2983e54932f45422beb1",
+      "size_bytes": 1128
+    },
+    "sst2_validation.jsonl": {
+      "sha256": "d8da9a1a759b05f411a1ff463b36e3f2f7accfa67d417a5e11bb0c97bc2282a1",
+      "size_bytes": 128814
+    }
+  }
+}

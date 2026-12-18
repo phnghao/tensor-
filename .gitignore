@@ -17,3 +17,12 @@ wheels/
 results/artifacts/
 *.pt
 *.safetensors
+
+# Prepared model and dataset artifacts
+data/checkpoints/
+data/cache/
+data/sst2_validation.jsonl
+
+# Generated experiment outputs
+results/*
+!results/.gitkeep
