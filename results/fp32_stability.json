@@ -1,9 +1,0 @@
-{
-  "num_runs": 3,
-  "num_samples": 872,
-  "logits_identical": true,
-  "predictions_identical": true,
-  "indices_identical": true,
-  "max_abs_logit_difference": 0.0,
-  "stable": true
-}

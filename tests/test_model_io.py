@@ -1,4 +1,6 @@
 
+from pathlib import Path
+
 import pytest
 import torch
 from torch import nn
@@ -50,9 +52,15 @@ def test_set_linear_weight_rejects_wrong_shape() -> None:
         set_linear_weight(layer, wrong_weight)
 
 
+
+@pytest.mark.skipif(
+    not Path("data/checkpoints/bert_tiny_sst2_clean").is_dir(),
+    reason="Checkpoint not prepared",
+)
 def test_load_model_from_local_checkpoint() -> None:
     model = load_model()
 
     assert isinstance(model, nn.Module)
     assert not model.training
     assert model.config.num_labels == 2
+
