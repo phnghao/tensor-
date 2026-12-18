@@ -45,3 +45,19 @@ evaluation:
   benchmark_runs: 15
   bootstrap_samples: 2000
   confidence_level: 0.95
+
+artifacts:
+  model_id: "google/bert_uncased_L-2_H-128_A-2"
+  model_revision: "30b0a37ccaaa32f332884b96992754e246e48c5f"
+
+  dataset_id: "nyu-mll/glue"
+  dataset_config: "sst2"
+  dataset_revision: "bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c"
+
+  train_split: "train"
+  validation_split: "validation"
+
+training:
+  epochs: 3
+  learning_rate: 0.00005
+  weight_decay: 0.01
